@@ -1,18 +1,23 @@
 import express from 'express'
-import type {Express} from 'express'
+import type { Express } from 'express'
 
-export function createApplication(): Express{
+import { authRouter } from './auth/routes'
+import { authenticationMiddleware } from './middleware/auth-middleware'
+
+export function createApplication(): Express {
     const app = express()
 
-    //middlewares
+    // Middlewares
+    app.use(express.json())
+    app.use(authenticationMiddleware())
 
 
-
-
-    //routes
-    app.get('/',(req, res)=>{
-        return res.json({messege: 'welcome to chaiaurcode'})
+    // Routes
+    app.get('/', (req, res) => {
+        return res.json({ message: 'Welcome to ChaiCode Auth Service' })
     })
+
+    app.use('/auth', authRouter)
 
 
     return app
